@@ -1,19 +1,25 @@
 const express = require('express');
 const app = express();
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// تسجيل جميع الطلبات التي يرسلها التطبيق لمعرفة المسارات المطلوبة
 app.all('*', (req, res) => {
-  console.log('طلب جديد من التطبيق:', req.method, req.originalUrl);
+  console.log('==============================');
+  console.log('المسار المطلوب:', req.method, req.originalUrl);
+  console.log('البيانات المرسلة (Body):', JSON.stringify(req.body));
+  console.log('المعاملات (Query):', JSON.stringify(req.query));
+  console.log('==============================');
+
   res.json({
-    code: 200,
+    code: 0,
+    ret: 0,
     status: "success",
-    message: "تم الاتصال بسيرفرك الخاص بنجاح",
+    message: "ok",
     data: {}
   });
 });
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
